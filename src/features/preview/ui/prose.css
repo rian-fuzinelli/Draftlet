@@ -1,0 +1,185 @@
+/* Rendered Markdown. Readable first; a little stationery second. */
+.prose {
+  color: var(--ink);
+  font-size: var(--prose-size, 1.0625rem);
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 1.8em 0 0.55em;
+  font-weight: 680;
+}
+.prose h1 {
+  font-size: 2.05em;
+  letter-spacing: -0.03em;
+  font-weight: 720;
+}
+.prose h2 {
+  font-size: 1.45em;
+}
+.prose h3 {
+  font-size: 1.18em;
+}
+.prose h4,
+.prose h5,
+.prose h6 {
+  font-size: 1em;
+}
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre,
+.prose table {
+  margin: 0 0 1.05em;
+}
+.prose a {
+  color: var(--blue-ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.prose strong {
+  font-weight: 680;
+}
+.prose del {
+  color: var(--muted);
+  text-decoration-color: var(--clay);
+  text-decoration-thickness: 1.5px;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+.prose li {
+  margin: 0.2em 0;
+}
+.prose ul > li::marker {
+  color: var(--sage);
+}
+.prose ol > li::marker {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+.prose li > input[type='checkbox'] {
+  accent-color: var(--sage);
+  margin: 0 0.45em 0 -1.3em;
+}
+.prose li:has(> input[type='checkbox']) {
+  list-style: none;
+}
+.prose blockquote {
+  margin-left: 0;
+  padding: 0.15em 0 0.15em 1.1em;
+  border-left: 2px solid var(--clay);
+  color: var(--ink-soft);
+  font-family: var(--font-note);
+  font-style: italic;
+  font-size: 1.22em;
+  line-height: 1.45;
+}
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 0.12em 0.38em;
+  border-radius: var(--r-sm);
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+}
+.prose pre {
+  position: relative;
+  padding: 1em 1.15em;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--paper-deep);
+  overflow-x: auto;
+  line-height: 1.6;
+}
+.prose pre[data-lang]::after {
+  content: attr(data-lang);
+  position: absolute;
+  top: 0.45em;
+  right: 0.7em;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+.prose pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.82em;
+}
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--r-md);
+}
+.prose hr {
+  border: 0;
+  height: 1px;
+  margin: 2.4em 0;
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 11px);
+}
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+.prose th,
+.prose td {
+  padding: 0.45em 0.85em;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+.prose th {
+  background: var(--paper-deep);
+  font-weight: 620;
+}
+
+/* highlight.js tokens mapped to the palette */
+.prose .hljs-keyword,
+.prose .hljs-selector-tag,
+.prose .hljs-built_in,
+.prose .hljs-type {
+  color: var(--sage-ink);
+  font-weight: 560;
+}
+.prose .hljs-string,
+.prose .hljs-attr,
+.prose .hljs-template-tag,
+.prose .hljs-template-variable {
+  color: var(--blue-ink);
+}
+.prose .hljs-number,
+.prose .hljs-literal,
+.prose .hljs-symbol {
+  color: var(--clay-ink);
+}
+.prose .hljs-comment,
+.prose .hljs-quote {
+  color: var(--muted);
+  font-style: italic;
+}
+.prose .hljs-title,
+.prose .hljs-name,
+.prose .hljs-section {
+  color: var(--ink);
+  font-weight: 600;
+}
+.prose .hljs-subst,
+.prose .hljs-params {
+  color: var(--ink-soft);
+}

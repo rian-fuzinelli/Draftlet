@@ -1,0 +1,100 @@
+/*
+ * Draftlet design tokens.
+ *
+ * The identity borrows from a ruled notebook page: blue rules, a clay margin
+ * line, sage for "this is Draftlet", and a yellow highlighter for emphasis.
+ * Accents are used for one job each, so they stay meaningful:
+ *   sage   → brand + primary actions + saved state
+ *   blue   → ruled lines, links
+ *   clay   → the margin line and handwritten notes
+ *   marker → highlighter swashes, selection
+ */
+:root {
+  --paper: #f8f7f2;
+  --paper-deep: #f0eee5;
+  --sheet: #ffffff;
+  --ink: #252823;
+  --ink-soft: #3d403a;
+  --muted: #77796f;
+  --line: #e2e0d6;
+  --line-strong: #cfccc0;
+
+  --sage: #8aa58c;
+  --sage-ink: #4d6a50;
+  --sage-wash: #e6ede4;
+  --blue: #819db8;
+  --blue-ink: #47657f;
+  --rule: #dfe6ec;
+  --clay: #d98c62;
+  --clay-ink: #a5582f;
+  --marker: #e9c77a;
+  --marker-wash: #f6e8c4;
+
+  --font-ui: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-note: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+
+  /* Type scale (major third, 16px base) */
+  --t-xs: 0.75rem;
+  --t-sm: 0.875rem;
+  --t-base: 1rem;
+  --t-md: 1.25rem;
+  --t-lg: 1.5625rem;
+  --t-xl: 1.953rem;
+  --t-2xl: 2.441rem;
+  --t-3xl: 3.815rem;
+
+  --r-sm: 4px;
+  --r-md: 7px;
+  --r-lg: 12px;
+
+  /* One "sticker" shadow: a hard offset in ink, never blurred. Used only on
+     things you can pick up: the hero sheet, menus, dialogs. */
+  --lift: 3px 3px 0 var(--ink);
+  --lift-soft: 0 1px 0 var(--line-strong);
+
+  --ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+  --fast: 140ms;
+  --slow: 320ms;
+
+  color-scheme: light;
+}
+
+/* Night: same notebook, lamp off. Used by the editor's theme switch. */
+:root[data-theme='night'] {
+  --paper: #1d1f1b;
+  --paper-deep: #181a16;
+  --sheet: #252822;
+  --ink: #ebe9df;
+  --ink-soft: #cfcdc3;
+  --muted: #9a9c91;
+  --line: #34372f;
+  --line-strong: #474a41;
+  --sage: #93b095;
+  --sage-ink: #a9c6ab;
+  --sage-wash: #2b3529;
+  --blue: #8fabc6;
+  --blue-ink: #a7c0d8;
+  --rule: #2c3036;
+  --clay: #df9a73;
+  --clay-ink: #e8aa86;
+  --marker: #d9b766;
+  --marker-wash: #4a4129;
+  --lift: 3px 3px 0 #0e0f0d;
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fast: 0ms;
+    --slow: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

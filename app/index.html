@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Draftlet</title>
+    <meta name="description" content="Draftlet, a tiny Markdown editor. Your drafts stay in this browser." />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <meta name="theme-color" content="#f8f7f2" />
+    <script>
+      // Apply the saved theme before first paint, so night mode never flashes white.
+      try {
+        var t = localStorage.getItem('draftlet.theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Draftlet runs in your browser and needs JavaScript turned on.</noscript>
+    <script type="module" src="/src/app/editor/main.tsx"></script>
+  </body>
+</html>
