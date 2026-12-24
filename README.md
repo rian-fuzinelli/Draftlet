@@ -12,6 +12,7 @@
 </p>
 
 <p align="center">
+  <a href="https://rian-fuzinelli.github.io/Draftlet/"><strong>Try it online</strong></a> ·
   <a href="#getting-started">Getting started</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#testing">Testing</a> ·
