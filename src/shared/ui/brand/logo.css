@@ -1,0 +1,87 @@
+.mark {
+  overflow: visible;
+  flex: none;
+}
+.mark__sheet {
+  fill: var(--sheet);
+  stroke: var(--ink);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+.mark__flap {
+  fill: var(--sage);
+  stroke: var(--ink);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  /* Reflect the corner across its own fold line: rotate so the fold's normal
+     lies on the y axis, flip, rotate back. scaleY(1) = corner standing up,
+     scaleY(-1) = corner folded down onto the sheet. */
+  transform-box: view-box;
+  transform-origin: 20.75px 7.75px;
+  transform: rotate(45deg) scaleY(-1) rotate(-45deg);
+}
+.mark__line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+.mark__cursor {
+  stroke: var(--clay);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+}
+
+.mark--animated .mark__flap {
+  animation: mark-fold 900ms var(--ease) 200ms both;
+}
+.mark--animated .mark__cursor {
+  animation: mark-blink 1.1s steps(1) 1.2s 3;
+}
+:is(a, button, .wordmark):hover > .mark--animated .mark__flap,
+.wordmark:hover .mark--animated .mark__flap {
+  animation: mark-refold 700ms var(--ease);
+}
+
+@keyframes mark-fold {
+  from {
+    transform: rotate(45deg) scaleY(1) rotate(-45deg);
+    fill: var(--sheet);
+  }
+  45% {
+    fill: var(--sheet);
+  }
+  55% {
+    fill: var(--sage);
+  }
+  to {
+    transform: rotate(45deg) scaleY(-1) rotate(-45deg);
+  }
+}
+@keyframes mark-refold {
+  0%,
+  100% {
+    transform: rotate(45deg) scaleY(-1) rotate(-45deg);
+  }
+  50% {
+    transform: rotate(45deg) scaleY(-0.15) rotate(-45deg);
+  }
+}
+@keyframes mark-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+  font-weight: 680;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  line-height: 1;
+}
+.wordmark__text {
+  translate: 0 0.04em;
+}
