@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://rian-fuzinelli.github.io/Draftlet/"><strong>Try it online</strong></a> ·
+  <a href="https://rianfuzinelli.github.io/Draftlet/"><strong>Try it online</strong></a> ·
   <a href="#getting-started">Getting started</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#testing">Testing</a> ·
@@ -85,7 +85,7 @@ The complete, numbered list of requirements is in the [Software Requirements Spe
 ### Install and run
 
 ```bash
-git clone https://github.com/rian-fuzinelli/draftlet.git
+git clone https://github.com/rianfuzinelli/draftlet.git
 cd draftlet
 npm install
 npm run dev
